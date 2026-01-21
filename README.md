@@ -1,36 +1,203 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🏗️ Construction Adjudicators - Professional Website
 
-## Getting Started
+![Construction Adjudicators](https://img.shields.io/badge/Construction-Adjudicators-152543?style=for-the-badge&logo=react&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-10-0055FF?style=for-the-badge&logo=framer&logoColor=white)
 
-First, run the development server:
+> A modern, professional website for construction adjudication services with advanced animations and interactive features.
 
+## 🌟 Live Demo
+🔗 **Website URL:** `https://constructionadjudicators.com` *(Coming Soon)*
+
+## 📱 Screenshots
+
+| Homepage | Adjudicator Page | Nominate Page |
+|----------|-----------------|---------------|
+| ![Homepage](screenshots/homepage.png) | ![Adjudicator](screenshots/adjudicator.png) | ![Nominate](screenshots/nominate.png) |
+
+## ✨ Key Features
+
+### 🎨 **Modern UI/UX**
+- **Glass Morphism Effects** throughout the website
+- **Custom Cursor** with hover effects
+- **Smooth Animations** using Framer Motion
+- **Responsive Design** for all devices
+- **Professional Color Scheme** (#152543 + #C9A227)
+
+### 🚀 **Interactive Elements**
+- **Scroll-Triggered Animations** (stats counting, reveal effects)
+- **Video Modal** with direct playback
+- **PDF Integration** with direct download/opening
+- **Filterable Blog** with search functionality
+- **Animated Navigation** with hover effects
+
+### 📊 **Complete Page Structure**
+1. **Homepage** - Modern hero, services, stats, resources
+2. **Nominate** - 5-step adjudicator nomination process
+3. **Adjudicator** - 14 expert panel members with individual profiles
+4. **Blog** - Articles with filtering and search
+5. **Contact** - Coming soon
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose | Version |
+|------------|---------|---------|
+| **Next.js** | React Framework | 14 |
+| **Tailwind CSS** | Styling | 3.3 |
+| **Framer Motion** | Animations | 10 |
+| **Lucide React** | Icons | Latest |
+| **Three.js** | 3D Effects | Latest |
+| **React Hook Form** | Form Handling | Latest |
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+```bash
+git clone https://github.com/yourusername/construction-adjudicators.git
+cd construction-adjudicators
+```
+
+2. **Install dependencies**
+```bash
+npm install
+# or
+yarn install
+```
+
+3. **Run development server**
 ```bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Open in browser**
+```
+http://localhost:3000
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Build for Production
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎯 Key Components Details
 
-## Learn More
+### 🔥 **Navbar.jsx**
+- Fixed navigation with scroll effects
+- Responsive mobile menu
+- Active link indicators
+- Professional logo design
 
-To learn more about Next.js, take a look at the following resources:
+### 🎥 **Video Modal Component**
+- Click-to-play video functionality
+- Fullscreen modal with close button
+- Direct video URL integration
+- Smooth enter/exit animations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 📄 **PDF Integration**
+- Direct PDF download links
+- New tab opening for viewing
+- Professional document previews
+- Secure file handling
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 👥 **Adjudicator Profiles**
+- 14 individual profile pages
+- Dynamic routing (`/adjudicator/[id]`)
+- Professional qualifications display
+- Case experience showcase
 
-## Deploy on Vercel
+## 🎨 Design System
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Colors
+```css
+Primary:      #152543 (Dark Blue)
+Secondary:    #C9A227 (Gold/Amber)
+Background:   #FFFFFF
+Text:         #1F2937 (Gray-800)
+Accent:       #3B82F6 (Blue-500)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Typography
+- **Primary Font:** `Inter` (Clean, professional)
+- **Headings:** `Montserrat` (Bold, modern)
+- **Code Font:** `JetBrains Mono`
+
+### Animations
+- **Page Transitions:** 0.5s ease
+- **Hover Effects:** Scale, translate, color change
+- **Scroll Animations:** UseInView triggers
+- **Loading States:** Smooth opacity changes
+
+## 📱 Responsive Breakpoints
+```css
+sm: 640px    # Mobile
+md: 768px    # Tablet
+lg: 1024px   # Desktop
+xl: 1280px   # Large Desktop
+```
+
+## 🔧 Development Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm start` | Start production server |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format code with Prettier |
+
+## 📈 Performance Optimizations
+
+- **Image Optimization:** Next.js Image component
+- **Code Splitting:** Dynamic imports
+- **Lazy Loading:** Components and images
+- **Font Optimization:** Next.js font system
+- **SEO Optimization:** Meta tags and schema
+
+## 🔒 Security Features
+
+- **XSS Protection:** React DOM purification
+- **CSRF Protection:** API route security
+- **Content Security Policy:** Headers configuration
+- **Secure Headers:** Helmet integration
+
+## 📝 License
+
+This project is proprietary and confidential. All rights reserved.
+
+## 👥 Team
+
+- **Project Lead:** [Your Name]
+- **UI/UX Design:** [Designer Name]
+- **Frontend Development:** [Your Name]
+- **Backend Development:** [Backend Developer]
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📞 Contact & Support
+
+For technical support or inquiries:
+- **Email:** support@constructionadjudicators.com
+- **Phone:** +1 (555) 123-4567
+- **Address:** 32 Woodville Road, London EN5 5HA
+
+---
+
+**⭐ If you find this project useful, please give it a star!**
+
+Built with ❤️ using Next.js & Tailwind CSS
