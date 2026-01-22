@@ -29,7 +29,7 @@ export default function Navbar() {
     localStorage.removeItem('authToken'); // Example
     setIsLoggedIn(false);
     setUserDropdownOpen(false);
-    // Redirect to home or login page if needed
+    setMobileMenuOpen(false);
   };
 
   useEffect(() => {
@@ -66,29 +66,29 @@ export default function Navbar() {
       >
 
         {/* Portion 1: Logo + Nav + User - Top */}
-        <div className="px-8 py-4">
+        <div className="px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             
             {/* Logo */}
             <Link href="/" className="flex items-center">
-              <div className={`w-12 h-12 rounded-lg flex items-center justify-center mr-3 border transition-all duration-300 ${
+              <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mr-2 sm:mr-3 border transition-all duration-300 ${
                 isScrolled 
                   ? 'bg-[#152543] border-gray-200' 
                   : 'bg-white/20 border-white/30'
               }`}>
-                <span className={`font-bold text-xl transition-colors duration-300 ${
+                <span className={`font-bold text-lg sm:text-xl transition-colors duration-300 ${
                   isScrolled ? 'text-white' : 'text-white'
                 }`}>
                   CA
                 </span>
               </div>
               <div>
-                <h1 className={`text-2xl font-bold leading-none transition-colors duration-300 ${
+                <h1 className={`text-xl sm:text-2xl font-bold leading-none transition-colors duration-300 ${
                   isScrolled ? 'text-[#152543]' : 'text-white'
                 }`}>
                   Construction
                 </h1>
-                <p className={`text-sm font-medium mt-1 transition-colors duration-300 ${
+                <p className={`text-xs sm:text-sm font-medium mt-0.5 transition-colors duration-300 ${
                   isScrolled ? 'text-gray-600' : 'text-white/80'
                 }`}>
                   Adjudicators
@@ -113,8 +113,8 @@ export default function Navbar() {
               ))}
             </nav>
 
-            {/* User Icon */}
-            <div className="flex items-center space-x-4">
+            {/* User Icon - Hidden on Mobile */}
+            <div className="hidden lg:flex items-center space-x-4">
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
@@ -189,50 +189,25 @@ export default function Navbar() {
                   )}
                 </AnimatePresence>
               </div>
-
-              {/* Mobile Menu Button */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2"
-              >
-                {mobileMenuOpen ? (
-                  <X className={`w-6 h-6 transition-colors duration-300 ${
-                    isScrolled ? 'text-[#152543]' : 'text-white'
-                  }`} />
-                ) : (
-                  <Menu className={`w-6 h-6 transition-colors duration-300 ${
-                    isScrolled ? 'text-[#152543]' : 'text-white'
-                  }`} />
-                )}
-              </button>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2"
+            >
+              {mobileMenuOpen ? (
+                <X className={`w-6 h-6 transition-colors duration-300 ${
+                  isScrolled ? 'text-[#152543]' : 'text-white'
+                }`} />
+              ) : (
+                <Menu className={`w-6 h-6 transition-colors duration-300 ${
+                  isScrolled ? 'text-[#152543]' : 'text-white'
+                }`} />
+              )}
+            </button>
           </div>
         </div>
-
-        <hr />
-
-        {/* Portion 2: Address Bar - Bottom */}
-        {/* <div className={`px-8 py-3 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white border-b border-gray-100' 
-            : 'bg-transparent'
-        }`}>
-          <div className={`flex items-center justify-center space-x-8 text-sm ${
-            isScrolled ? 'text-gray-700' : 'text-white'
-          }`}>
-            <div className="flex items-center space-x-2">
-              <MapPin className={`w-4 h-4 ${
-                isScrolled ? 'text-[#152543]' : 'text-white'
-              }`} />
-              <span>22 Bishopsgate, London, EC2N 4BQ</span>
-            </div>
-            <div className={`font-medium ${
-              isScrolled ? 'text-[#152543]' : 'text-white'
-            }`}>
-              Trusted Construction Expertise
-            </div>
-          </div>
-        </div> */}
 
         {/* Mobile Menu */}
         <AnimatePresence>
@@ -247,26 +222,108 @@ export default function Navbar() {
                   : 'bg-white/10 backdrop-blur-sm border-white/20'
               }`}
             >
-              <div className="p-6 space-y-4">
-                {['Home', 'Nominate', 'Adjudicator', 'Blog', 'Contact'].map((item) => (
-                  <Link
-                    key={item}
-                    href={`/${item === 'Home' ? '' : item.toLowerCase()}`}
-                    className={`block py-3 text-lg border-b ${
-                      isScrolled 
-                        ? 'text-[#152543] border-gray-200' 
-                        : 'text-white border-white/20'
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {item}
-                  </Link>
-                ))}
+              <div className="p-6 space-y-6">
+                {/* Navigation Links */}
+                <div className="space-y-2">
+                  {['Home', 'Nominate', 'Adjudicator', 'Blog', 'Contact'].map((item) => (
+                    <Link
+                      key={item}
+                      href={`/${item === 'Home' ? '' : item.toLowerCase()}`}
+                      className={`block py-3 px-4 rounded-lg text-lg ${
+                        isScrolled 
+                          ? 'text-[#152543] hover:bg-gray-100' 
+                          : 'text-white hover:bg-white/10'
+                      } transition-colors`}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item}
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Divider */}
+                <div className={`h-px ${
+                  isScrolled ? 'bg-gray-200' : 'bg-white/20'
+                }`}></div>
+
+                {/* Authentication Buttons for Mobile */}
+                <div className="space-y-3">
+                  {isLoggedIn ? (
+                    // When user is logged in on Mobile
+                    <>
+                      <Link
+                        href="/user-data"
+                        className={`flex items-center w-full px-4 py-3 rounded-lg font-medium ${
+                          isScrolled 
+                            ? 'bg-[#152543] text-white hover:bg-[#0F1A2F]' 
+                            : 'bg-white/10 text-white hover:bg-white/20'
+                        } transition-colors`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <ClipboardList className="w-5 h-5 mr-3" />
+                        My Form Data
+                      </Link>
+                      
+                      <button
+                        onClick={handleLogout}
+                        className={`flex items-center w-full px-4 py-3 rounded-lg font-medium ${
+                          isScrolled 
+                            ? 'bg-red-600 text-white hover:bg-red-700' 
+                            : 'bg-red-600/80 text-white hover:bg-red-700/80'
+                        } transition-colors`}
+                      >
+                        <LogOut className="w-5 h-5 mr-3" />
+                        Logout
+                      </button>
+                    </>
+                  ) : (
+                    // When user is NOT logged in on Mobile
+                    <>
+                      <Link
+                        href="/login"
+                        className={`flex items-center w-full px-4 py-3 rounded-lg font-medium ${
+                          isScrolled 
+                            ? 'bg-[#152543] text-white hover:bg-[#0F1A2F]' 
+                            : 'bg-white/10 text-white hover:bg-white/20'
+                        } transition-colors`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <LogIn className="w-5 h-5 mr-3" />
+                        Login
+                      </Link>
+                      
+                      <Link
+                        href="/signup"
+                        className={`flex items-center w-full px-4 py-3 rounded-lg font-medium border ${
+                          isScrolled 
+                            ? 'border-[#152543] text-[#152543] hover:bg-gray-50' 
+                            : 'border-white/30 text-white hover:bg-white/10'
+                        } transition-colors`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <UserPlus className="w-5 h-5 mr-3" />
+                        Sign Up
+                      </Link>
+                    </>
+                  )}
+                </div>
+
+                {/* User Status */}
+                <div className={`text-sm text-center ${
+                  isScrolled ? 'text-gray-600' : 'text-white/70'
+                }`}>
+                  {isLoggedIn ? 'You are logged in' : 'You are not logged in'}
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
+
+      {/* Spacer */}
+      <div className={`h-32 transition-all duration-300 ${
+        isScrolled ? 'h-24' : 'h-36'
+      }`} />
     </>
   );
 }

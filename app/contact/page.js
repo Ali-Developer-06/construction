@@ -61,8 +61,20 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Hero Section - Mobile Optimized */}
-      <section className="relative pt-24 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#152543] via-[#1a2f5a] to-[#0F1A2F]">
+      {/* Hero Section with Background Image - Mobile Optimized */}
+      <section className="relative pt-24 sm:pt-32 pb-16 sm:pb-20 overflow-hidden min-h-[60vh] sm:min-h-[70vh] flex items-center">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
+          }}
+        >
+          {/* Dark overlay with low opacity */}
+          <div className="absolute inset-0 bg-[#152543]/70"></div>
+        </div>
+        
+        {/* Decorative elements */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         <div className="absolute top-10 sm:top-20 left-5 sm:left-20 w-40 h-40 sm:w-64 sm:h-64 bg-[#C9A227]/10 rounded-full blur-2xl sm:blur-3xl"></div>
         <div className="absolute bottom-10 sm:bottom-20 right-5 sm:right-20 w-40 h-40 sm:w-64 sm:h-64 bg-[#152543]/20 rounded-full blur-2xl sm:blur-3xl"></div>

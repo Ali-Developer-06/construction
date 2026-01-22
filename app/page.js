@@ -1,4 +1,4 @@
-// src/app/page.js
+// src/app/page.jsx
 'use client';
 
 import { motion, useInView, useAnimation, AnimatePresence } from 'framer-motion';
@@ -90,6 +90,9 @@ export default function Home() {
   const videoUrl = "https://video.wixstatic.com/video/046b9a_5f75ac2645464cdab00ce8c0d9444b64/720p/mp4/file.mp4";
   const pdfUrl = "https://5a965321-e942-428f-ada8-48b637e9bb5d.filesusr.com/ugd/046b9a_07310567b01049c8810609aa4055a3b8.pdf";
   
+  // Background image for hero section (same as login page)
+  const heroBackgroundImage = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80";
+  
   const controls = useAnimation();
   const statsRef = useRef();
   const statsInView = useInView(statsRef, { once: true, threshold: 0.5 });
@@ -126,8 +129,19 @@ export default function Home() {
         videoUrl={videoUrl}
       />
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#152543] via-[#1a2f5a] to-[#0F1A2F]">
+      {/* Hero Section with Background Image */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url(${heroBackgroundImage})`,
+          }}
+        >
+          {/* Dark overlay with low opacity */}
+          <div className="absolute inset-0 bg-[#152543]/70"></div>
+        </div>
+        
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         
@@ -135,7 +149,7 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-[#C9A227]/10 to-transparent rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-tl from-[#152543]/20 to-transparent rounded-full blur-3xl"></div>
         
-        <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <motion.div
@@ -284,7 +298,7 @@ export default function Home() {
 
       {/* Reference Website Cards Section */}
       <section className="py-20 bg-gradient-to-b from-gray-50/50 to-white/50">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -310,7 +324,7 @@ export default function Home() {
               whileHover={{ y: -10 }}
               className="group"
             >
-              <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg overflow-hidden h-full border border-white/30 hover:shadow-2xl transition-all duration-300">
+              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
                 <div className="p-8">
                   {/* Icon */}
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center mb-6 group-hover:from-blue-500/20 group-hover:to-blue-600/20 transition-all">
@@ -360,7 +374,7 @@ export default function Home() {
               whileHover={{ y: -10 }}
               className="group"
             >
-              <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg overflow-hidden h-full border border-white/30 hover:shadow-2xl transition-all duration-300">
+              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
                 <div className="p-8">
                   {/* Icon */}
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center mb-6 group-hover:from-green-500/20 group-hover:to-green-600/20 transition-all">
@@ -411,7 +425,7 @@ export default function Home() {
               whileHover={{ y: -10 }}
               className="group"
             >
-              <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg overflow-hidden h-full border border-white/30 hover:shadow-2xl transition-all duration-300">
+              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
                 <div className="p-8">
                   {/* Icon */}
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#C9A227]/10 to-[#d4b240]/10 flex items-center justify-center mb-6 group-hover:from-[#C9A227]/20 group-hover:to-[#d4b240]/20 transition-all">
@@ -455,7 +469,7 @@ export default function Home() {
 
       {/* Animated Stats Section */}
       <section ref={statsRef} className="py-20 bg-gradient-to-b from-white/50 to-gray-50/50">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={statsVariants}
             initial="hidden"
@@ -472,7 +486,7 @@ export default function Home() {
                 key={index}
                 variants={statItemVariants}
                 whileHover={{ scale: 1.05, y: -5 }}
-                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 border border-white/30"
+                className="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition-all duration-300 border border-gray-200"
               >
                 <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-[#152543]/10 to-[#C9A227]/10 flex items-center justify-center mb-4">
                   <stat.icon className="w-8 h-8 text-[#152543]" />
@@ -488,9 +502,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Services Section - FIXED SHADOWS */}
       <section className="py-20 bg-gradient-to-b from-gray-50/50 to-white/50">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -498,7 +512,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center space-x-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-4 border border-white/30">
+            <div className="inline-flex items-center space-x-2 bg-white px-4 py-2 rounded-full mb-4 border border-gray-200 shadow-sm">
               <span className="text-[#152543] font-medium">Our Expertise</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-[#152543] mb-4">
@@ -539,9 +553,9 @@ export default function Home() {
                 whileHover={{ y: -10 }}
                 className="group"
               >
-                <div className="bg-white/80 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/30 hover:shadow-2xl transition-all duration-300">
+                <div className="bg-white rounded-2xl shadow-lg p-8 h-full border border-gray-200 hover:shadow-2xl transition-all duration-300 hover:border-gray-300">
                   {/* Icon */}
-                  <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-[#152543] to-[#1a2f5a] flex items-center justify-center mb-6 shadow-lg">
+                  <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-[#152543] to-[#1a2f5a] flex items-center justify-center mb-6 shadow-md">
                     <service.icon className="w-7 h-7 text-white" />
                   </div>
                   
@@ -591,9 +605,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process Overview Section */}
+      {/* Process Overview Section - FIXED TIMELINE LINE */}
       <section className="py-20 bg-gradient-to-b from-white/50 to-gray-50/50">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -601,7 +615,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <div className="inline-flex items-center space-x-2 bg-[#C9A227]/10 backdrop-blur-sm px-4 py-2 rounded-full mb-4 border border-[#C9A227]/20">
+            <div className="inline-flex items-center space-x-2 bg-[#C9A227]/10 px-4 py-2 rounded-full mb-4 border border-[#C9A227]/20 shadow-sm">
               <Zap className="w-5 h-5 text-[#C9A227]" />
               <span className="text-[#152543] font-medium">Our Process</span>
             </div>
@@ -614,8 +628,8 @@ export default function Home() {
           </motion.div>
 
           <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-white/50 via-gray-300/50 to-white/50 backdrop-blur-sm hidden lg:block"></div>
+            {/* Timeline Line - FIXED VISIBILITY */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-gray-300 via-gray-400 to-gray-300 hidden lg:block z-0"></div>
             
             {/* Process Steps */}
             <div className="space-y-12 lg:space-y-0">
@@ -637,10 +651,10 @@ export default function Home() {
                   <div className={`lg:w-1/2 ${index % 2 === 0 ? 'lg:pr-12' : 'lg:pl-12'}`}>
                     <motion.div
                       whileHover={{ scale: 1.05 }}
-                      className="bg-white/80 backdrop-blur-lg rounded-2xl p-8 hover:shadow-2xl transition-all duration-300 border border-white/30"
+                      className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 border border-gray-200 relative z-10"
                     >
                       <div className="flex items-center space-x-4 mb-4">
-                        <div className="w-12 h-12 rounded-full bg-[#152543] text-white flex items-center justify-center font-bold text-lg shadow-lg">
+                        <div className="w-12 h-12 rounded-full bg-[#152543] text-white flex items-center justify-center font-bold text-lg shadow-md">
                           {process.step}
                         </div>
                         <process.icon className="w-8 h-8 text-[#152543]" />
@@ -652,7 +666,7 @@ export default function Home() {
                   
                   {/* Step Dot */}
                   <div className="hidden lg:block relative">
-                    <div className="w-6 h-6 rounded-full bg-white border-4 border-[#152543] shadow-lg backdrop-blur-sm"></div>
+                    <div className="w-6 h-6 rounded-full bg-white border-4 border-[#152543] shadow-lg z-20 relative"></div>
                   </div>
                   
                   {/* Empty space for alignment */}
@@ -665,11 +679,11 @@ export default function Home() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-[#152543]/90 via-[#1a2f5a]/90 to-[#0F1A2F]/90 backdrop-blur-sm">
+      <section className="py-20 bg-gradient-to-br from-[#152543]/90 via-[#1a2f5a]/90 to-[#0F1A2F]/90">
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-5"></div>
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent"></div>
         
-        <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -699,7 +713,7 @@ export default function Home() {
                 >
                   <Link 
                     href="/contact" 
-                    className="bg-gradient-to-r from-[#C9A227] to-[#d4b240] text-white px-8 py-4 rounded-lg font-semibold hover:shadow-2xl hover:shadow-[#C9A227]/30 transition-all inline-flex items-center justify-center backdrop-blur-sm"
+                    className="bg-gradient-to-r from-[#C9A227] to-[#d4b240] text-white px-8 py-4 rounded-lg font-semibold hover:shadow-2xl hover:shadow-[#C9A227]/30 transition-all inline-flex items-center justify-center"
                   >
                     Get Free Consultation
                   </Link>

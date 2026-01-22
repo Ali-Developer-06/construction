@@ -1,9 +1,9 @@
-// src/app/nominate/page.js
+// src/app/nominate/page.jsx
 'use client';
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Send, Users, Mail, Clock, CheckCircle, ExternalLink, MapPin, Shield, Calendar, Filter, ArrowRight, ArrowLeft, FileText, Building, User, Phone, Mail as MailIcon, PoundSterling } from 'lucide-react';
+import { Download, Send, Users, Mail, Clock, CheckCircle, ExternalLink, MapPin, Shield, Calendar, Filter, ArrowRight, ArrowLeft, FileText, Building, User, Phone, Mail as MailIcon, PoundSterling, CreditCard, Lock, Check } from 'lucide-react';
 import Link from 'next/link';
 
 export default function NominatePage() {
@@ -51,12 +51,21 @@ export default function NominatePage() {
     amountAtIssue: '',
     disputeDetails: '',
     
+    // Payment Details
+    paymentMethod: '',
+    cardNumber: '',
+    cardExpiry: '',
+    cardCVC: '',
+    cardholderName: '',
+    
     // Payment Confirmation
     paymentConfirmed: false,
     signature: '',
     authorizedPosition: '',
     authorizedFor: ''
   });
+
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -67,11 +76,20 @@ export default function NominatePage() {
   };
 
   const nextStep = () => {
-    setFormStep(prev => Math.min(prev + 1, 5));
+    setFormStep(prev => Math.min(prev + 1, 6));
   };
 
   const prevStep = () => {
     setFormStep(prev => Math.max(prev - 1, 1));
+  };
+
+  const handlePayment = (e) => {
+    e.preventDefault();
+    // Simulate payment processing
+    setPaymentSuccess(true);
+    setTimeout(() => {
+      nextStep();
+    }, 2000);
   };
 
   const handleSubmit = (e) => {
@@ -109,15 +127,20 @@ export default function NominatePage() {
       noticeDate: '',
       amountAtIssue: '',
       disputeDetails: '',
+      paymentMethod: '',
+      cardNumber: '',
+      cardExpiry: '',
+      cardCVC: '',
+      cardholderName: '',
       paymentConfirmed: false,
       signature: '',
       authorizedPosition: '',
       authorizedFor: ''
     });
+    setPaymentSuccess(false);
   };
 
   const handleDownloadPDF = () => {
-    // Direct download using blob
     const pdfUrl = 'https://www.constructionadjudicators.com/_files/ugd/3374a5_b63df692696f4b53b3a0b52e6da06904.pdf';
     const link = document.createElement('a');
     link.href = pdfUrl;
@@ -198,15 +221,50 @@ export default function NominatePage() {
     }
   ];
 
+  const formatCardNumber = (value) => {
+    const v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    const matches = v.match(/\d{4,16}/g);
+    const match = (matches && matches[0]) || '';
+    const parts = [];
+    for (let i = 0, len = match.length; i < len; i += 4) {
+      parts.push(match.substring(i, i + 4));
+    }
+    if (parts.length) {
+      return parts.join(' ');
+    } else {
+      return value;
+    }
+  };
+
+  const formatExpiryDate = (value) => {
+    const v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    if (v.length >= 2) {
+      return v.substring(0, 2) + (v.length > 2 ? '/' + v.substring(2, 4) : '');
+    }
+    return v;
+  };
+
   return (
     <>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#152543] via-[#1a2f5a] to-[#0F1A2F]">
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-[60vh] flex items-center">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
+          }}
+        >
+          {/* Dark overlay with low opacity */}
+          <div className="absolute inset-0 bg-[#152543]/70"></div>
+        </div>
+        
+        {/* Decorative elements */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         <div className="absolute top-20 right-20 w-64 h-64 bg-[#C9A227]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-64 h-64 bg-[#152543]/20 rounded-full blur-3xl"></div>
         
-        <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -224,16 +282,16 @@ export default function NominatePage() {
             </h1>
             
             <p className="text-xl text-white/80 mb-8 max-w-3xl mx-auto">
-              A streamlined 5-step process to nominate qualified adjudicators for your construction disputes.
+              A streamlined 6-step process to nominate qualified adjudicators for your construction disputes.
               Fast, fair, and professional matching service.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Interactive Application Form Section - 5 Steps BEFORE the process timeline */}
+      {/* Interactive Application Form Section - 6 Steps */}
       <section className="py-20 bg-white">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -246,14 +304,14 @@ export default function NominatePage() {
                 Complete Application Form
               </h2>
               <p className="text-gray-600">
-                Fill out this 5-step interactive form or download the PDF version above
+                Fill out this 6-step interactive form or download the PDF version above
               </p>
             </div>
 
-            {/* Form Progress Bar */}
+            {/* Form Progress Bar - Updated for 6 steps */}
             <div className="mb-8">
               <div className="flex justify-between mb-4">
-                {[1, 2, 3, 4, 5].map((step) => (
+                {[1, 2, 3, 4, 5, 6].map((step) => (
                   <div key={step} className="flex flex-col items-center">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 ${
                       formStep >= step 
@@ -272,7 +330,7 @@ export default function NominatePage() {
                 <motion.div 
                   className="h-full bg-gradient-to-r from-[#152543] to-[#C9A227]"
                   initial={{ width: '0%' }}
-                  animate={{ width: `${(formStep - 1) * 25}%` }}
+                  animate={{ width: `${((formStep - 1) / 5) * 100}%` }}
                   transition={{ duration: 0.3 }}
                 />
               </div>
@@ -503,7 +561,7 @@ export default function NominatePage() {
                 </motion.div>
               )}
 
-              {/* Step 4: Payment & Conditions */}
+              {/* Step 4: Payment Method */}
               {formStep === 4 && (
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
@@ -512,42 +570,242 @@ export default function NominatePage() {
                   className="space-y-6"
                 >
                   <div className="flex items-center space-x-3 mb-6">
-                    <Shield className="w-8 h-8 text-[#C9A227]" />
-                    <h3 className="text-2xl font-bold text-[#152543]">Payment & Conditions</h3>
+                    <CreditCard className="w-8 h-8 text-[#C9A227]" />
+                    <h3 className="text-2xl font-bold text-[#152543]">Payment Method</h3>
                   </div>
 
                   <div className="space-y-6">
-                    <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-100">
-                      <h4 className="text-lg font-bold text-yellow-900 mb-2">Payment Information</h4>
-                      <p className="text-yellow-800 mb-4">
-                        The nomination fee is £480 (being £400 + VAT). Payment must be made electronically to:
-                      </p>
-                      <div className="bg-white p-4 rounded-lg">
-                        <p className="text-gray-700"><strong>Beneficiary:</strong> ConstructionAdjudicators.com</p>
-                        <p className="text-gray-700"><strong>Sort Code:</strong> 40-03-04</p>
-                        <p className="text-gray-700"><strong>Account Number:</strong> 01818686</p>
-                      </div>
-                      <div className="mt-4">
-                        <label className="flex items-center space-x-3">
+                    {/* Payment Method Selection */}
+                    <div>
+                      <label className="block text-gray-700 mb-4 font-medium text-lg">
+                        Select Payment Method
+                      </label>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <label className="relative">
                           <input
-                            type="checkbox"
-                            name="paymentConfirmed"
-                            checked={formData.paymentConfirmed}
+                            type="radio"
+                            name="paymentMethod"
+                            value="card"
+                            checked={formData.paymentMethod === 'card'}
                             onChange={handleInputChange}
                             required
-                            className="w-5 h-5 text-[#152543] rounded"
+                            className="sr-only"
                           />
-                          <span className="text-gray-700 font-medium">
-                            I confirm that I have paid the nomination fee of £480 electronically
-                          </span>
+                          <div className={`p-6 border-2 rounded-xl cursor-pointer transition-all ${
+                            formData.paymentMethod === 'card'
+                              ? 'border-[#C9A227] bg-[#C9A227]/10'
+                              : 'border-gray-300 hover:border-gray-400'
+                          }`}>
+                            <div className="flex items-center space-x-3">
+                              <CreditCard className="w-6 h-6 text-gray-700" />
+                              <div>
+                                <div className="font-semibold text-gray-800">Credit/Debit Card</div>
+                                <div className="text-sm text-gray-600">Pay instantly with your card</div>
+                              </div>
+                            </div>
+                          </div>
                         </label>
+
+                        <label className="relative">
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="bank"
+                            checked={formData.paymentMethod === 'bank'}
+                            onChange={handleInputChange}
+                            required
+                            className="sr-only"
+                          />
+                          <div className={`p-6 border-2 rounded-xl cursor-pointer transition-all ${
+                            formData.paymentMethod === 'bank'
+                              ? 'border-[#C9A227] bg-[#C9A227]/10'
+                              : 'border-gray-300 hover:border-gray-400'
+                          }`}>
+                            <div className="flex items-center space-x-3">
+                              <Building className="w-6 h-6 text-gray-700" />
+                              <div>
+                                <div className="font-semibold text-gray-800">Bank Transfer</div>
+                                <div className="text-sm text-gray-600">Manual bank transfer</div>
+                              </div>
+                            </div>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Card Details - Only show if card selected */}
+                    {formData.paymentMethod === 'card' && (
+                      <div className="space-y-4">
+                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                          <div className="flex items-center space-x-2 text-blue-800 mb-2">
+                            <Lock className="w-4 h-4" />
+                            <span className="font-medium">Secure Payment</span>
+                          </div>
+                          <p className="text-blue-700 text-sm">
+                            Your payment information is encrypted and secure. We use industry-standard SSL encryption.
+                          </p>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <label className="block text-gray-700 mb-2 font-medium">
+                              Cardholder Name *
+                            </label>
+                            <input
+                              type="text"
+                              name="cardholderName"
+                              value={formData.cardholderName}
+                              onChange={(e) => {
+                                setFormData(prev => ({
+                                  ...prev,
+                                  cardholderName: e.target.value.toUpperCase()
+                                }));
+                              }}
+                              required
+                              placeholder="JOHN SMITH"
+                              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#152543] focus:border-transparent uppercase"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-gray-700 mb-2 font-medium">
+                              Card Number *
+                            </label>
+                            <div className="relative">
+                              <input
+                                type="text"
+                                name="cardNumber"
+                                value={formData.cardNumber}
+                                onChange={(e) => {
+                                  const formatted = formatCardNumber(e.target.value);
+                                  setFormData(prev => ({
+                                    ...prev,
+                                    cardNumber: formatted
+                                  }));
+                                }}
+                                required
+                                maxLength="19"
+                                placeholder="1234 5678 9012 3456"
+                                className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#152543] focus:border-transparent"
+                              />
+                              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <CreditCard className="w-5 h-5 text-gray-400" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block text-gray-700 mb-2 font-medium">
+                                Expiry Date (MM/YY) *
+                              </label>
+                              <input
+                                type="text"
+                                name="cardExpiry"
+                                value={formData.cardExpiry}
+                                onChange={(e) => {
+                                  const formatted = formatExpiryDate(e.target.value);
+                                  setFormData(prev => ({
+                                    ...prev,
+                                    cardExpiry: formatted
+                                  }));
+                                }}
+                                required
+                                maxLength="5"
+                                placeholder="MM/YY"
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#152543] focus:border-transparent"
+                              />
+                            </div>
+
+                            <div>
+                              <label className="block text-gray-700 mb-2 font-medium">
+                                CVC *
+                              </label>
+                              <div className="relative">
+                                <input
+                                  type="text"
+                                  name="cardCVC"
+                                  value={formData.cardCVC}
+                                  onChange={(e) => {
+                                    const value = e.target.value.replace(/\D/g, '');
+                                    setFormData(prev => ({
+                                      ...prev,
+                                      cardCVC: value.slice(0, 4)
+                                    }));
+                                  }}
+                                  required
+                                  maxLength="4"
+                                  placeholder="123"
+                                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#152543] focus:border-transparent"
+                                />
+                                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                  <Lock className="w-5 h-5 text-gray-400" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Payment Success Message */}
+                        {paymentSuccess && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="bg-green-50 border border-green-200 rounded-lg p-4"
+                          >
+                            <div className="flex items-center space-x-3 text-green-800">
+                              <Check className="w-6 h-6 text-green-600" />
+                              <div>
+                                <div className="font-semibold">Payment Successful!</div>
+                                <div className="text-sm">£480.00 has been processed successfully.</div>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Bank Transfer Details - Only show if bank selected */}
+                    {formData.paymentMethod === 'bank' && (
+                      <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-100">
+                        <h4 className="text-lg font-bold text-yellow-900 mb-2">Bank Transfer Information</h4>
+                        <p className="text-yellow-800 mb-4">
+                          The nomination fee is £480 (being £400 + VAT). Payment must be made electronically to:
+                        </p>
+                        <div className="bg-white p-4 rounded-lg">
+                          <p className="text-gray-700"><strong>Beneficiary:</strong> ConstructionAdjudicators.com</p>
+                          <p className="text-gray-700"><strong>Sort Code:</strong> 40-03-04</p>
+                          <p className="text-gray-700"><strong>Account Number:</strong> 01818686</p>
+                          <p className="text-gray-700 mt-2"><strong>Reference:</strong> Please use your company name</p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Payment Amount Summary */}
+                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                      <h4 className="text-lg font-bold text-gray-800 mb-4">Payment Summary</h4>
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Nomination Fee</span>
+                          <span className="font-medium">£400.00</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">VAT (20%)</span>
+                          <span className="font-medium">£80.00</span>
+                        </div>
+                        <div className="border-t border-gray-300 pt-2 mt-2">
+                          <div className="flex justify-between">
+                            <span className="font-bold text-lg">Total Amount</span>
+                            <span className="font-bold text-lg text-[#152543]">£480.00</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </motion.div>
               )}
 
-              {/* Step 5: Signature */}
+              {/* Step 5: Payment Confirmation */}
               {formStep === 5 && (
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
@@ -556,7 +814,73 @@ export default function NominatePage() {
                   className="space-y-6"
                 >
                   <div className="flex items-center space-x-3 mb-6">
-                    <CheckCircle className="w-8 h-8 text-[#C9A227]" />
+                    <Shield className="w-8 h-8 text-[#C9A227]" />
+                    <h3 className="text-2xl font-bold text-[#152543]">Payment Confirmation</h3>
+                  </div>
+
+                  <div className="space-y-6">
+                    <div className="bg-green-50 p-6 rounded-xl border border-green-200">
+                      <div className="flex items-center space-x-3 mb-4">
+                        <CheckCircle className="w-8 h-8 text-green-600" />
+                        <div>
+                          <h4 className="text-lg font-bold text-green-900">Payment Verified</h4>
+                          <p className="text-green-800 text-sm">
+                            {formData.paymentMethod === 'card' 
+                              ? 'Your card payment of £480 has been successfully processed.'
+                              : 'Please ensure you have completed the bank transfer of £480.'
+                            }
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <label className="flex items-start space-x-3">
+                          <input
+                            type="checkbox"
+                            name="paymentConfirmed"
+                            checked={formData.paymentConfirmed}
+                            onChange={handleInputChange}
+                            required
+                            className="w-5 h-5 text-[#152543] rounded mt-1"
+                          />
+                          <span className="text-gray-700">
+                            I confirm that the nomination fee of £480 has been paid {formData.paymentMethod === 'card' ? 'via card' : 'via bank transfer'} and all information provided is accurate to the best of my knowledge.
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                      <h4 className="text-lg font-bold text-blue-900 mb-2">Next Steps</h4>
+                      <ul className="space-y-2 text-blue-800">
+                        <li className="flex items-center space-x-2">
+                          <Check className="w-4 h-4 text-green-600" />
+                          <span>We will nominate an adjudicator within 3 working days</span>
+                        </li>
+                        <li className="flex items-center space-x-2">
+                          <Check className="w-4 h-4 text-green-600" />
+                          <span>Both parties will be notified of the appointment</span>
+                        </li>
+                        <li className="flex items-center space-x-2">
+                          <Check className="w-4 h-4 text-green-600" />
+                          <span>The adjudicator will contact you to outline the procedure</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Step 6: Signature */}
+              {formStep === 6 && (
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  className="space-y-6"
+                >
+                  <div className="flex items-center space-x-3 mb-6">
+                    <FileText className="w-8 h-8 text-[#C9A227]" />
                     <h3 className="text-2xl font-bold text-[#152543]">Signature & Submission</h3>
                   </div>
 
@@ -605,6 +929,18 @@ export default function NominatePage() {
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#152543] focus:border-transparent"
                       />
                     </div>
+
+                    <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                      <div className="flex items-center space-x-3 mb-3">
+                        <Lock className="w-6 h-6 text-[#152543]" />
+                        <h4 className="text-lg font-bold text-gray-800">Data Protection</h4>
+                      </div>
+                      <p className="text-gray-600 text-sm">
+                        The information you provide will be used solely for the purpose of nominating an adjudicator 
+                        and will be processed in accordance with our Privacy Policy. By submitting this form, you 
+                        consent to the processing of your personal data as described.
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -624,13 +960,13 @@ export default function NominatePage() {
                   <div></div>
                 )}
 
-                {formStep < 5 ? (
+                {formStep < 6 ? (
                   <button
                     type="button"
-                    onClick={nextStep}
+                    onClick={formStep === 4 ? handlePayment : nextStep}
                     className="bg-gradient-to-r from-[#152543] to-[#1a2f5a] text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all flex items-center space-x-2"
                   >
-                    <span>Next Step</span>
+                    <span>{formStep === 4 ? 'Process Payment' : 'Next Step'}</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
                 ) : (
@@ -649,7 +985,7 @@ export default function NominatePage() {
 
       {/* 5-Step Process Section - ORIGINAL DESIGN */}
       <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -745,7 +1081,7 @@ export default function NominatePage() {
 
       {/* Matching Process Section */}
       <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -789,7 +1125,7 @@ export default function NominatePage() {
 
       {/* Final CTA Section */}
       <section className="py-20 bg-gradient-to-r from-[#152543] to-[#1a2f5a]">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}

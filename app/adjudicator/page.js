@@ -42,11 +42,26 @@ const panelMembers = [
 export default function AdjudicatorPage() {
   return (
     <>
-      {/* Hero Section with Quote & Image */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#152543] via-[#1a2f5a] to-[#0F1A2F]">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-[80vh] flex items-center">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
+          }}
+        >
+          {/* Dark overlay with low opacity */}
+          <div className="absolute inset-0 bg-[#152543]/70"></div>
+        </div>
+        
+        {/* Background Pattern */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         
-        <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
+        {/* Decorative Elements */}
+        <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-[#C9A227]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-[#152543]/20 rounded-full blur-3xl"></div>
+        
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Side - Quote Content */}
             <motion.div
@@ -105,22 +120,23 @@ export default function AdjudicatorPage() {
               className="relative"
             >
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                {/* Image Container - You can replace with actual image */}
-                <div className="bg-gradient-to-br from-[#C9A227]/20 to-[#152543]/20 flex items-center justify-center">
-                  <div className="text-center p-8">
+                {/* Image Container with White Background */}
+                <div className="bg-white/30 flex items-center justify-center p-8">
+                  <div className="text-center">
+                    {/* Add your local image here - example */}
                     <Image 
                       src={hero}
                       width={350}
                       className="object-cover rounded-2xl"
                     />
-                    <div className="text-white text-2xl font-bold pt-2">Expert Panel</div>
-                    <div className="text-white/70">Leadership & Experience</div>
+                    <div className="text-[#152543] text-2xl font-bold">Expert Panel</div>
+                    <div className="text-white-600">Leadership & Experience</div>
                   </div>
                 </div>
                 
                 {/* Decorative Elements */}
                 <div className="absolute top-6 right-6 w-16 h-16 border-2 border-[#C9A227] rounded-full"></div>
-                <div className="absolute bottom-6 left-6 w-12 h-12 border border-white/30 rounded-full"></div>
+                <div className="absolute bottom-6 left-6 w-12 h-12 border border-[#152543]/30 rounded-full"></div>
               </div>
             </motion.div>
           </div>
@@ -313,8 +329,6 @@ export default function AdjudicatorPage() {
               </motion.div>
             ))}
           </div>
-          
-          {/* ... (Rest of the code same) ... */}
         </div>
       </section>
 

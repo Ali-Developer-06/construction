@@ -156,11 +156,24 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#152543] via-[#1a2f5a] to-[#0F1A2F]">
+      <section className="relative pt-32 pb-20 overflow-hidden min-h-[70vh] flex items-center">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
+          }}
+        >
+          {/* Dark overlay with low opacity */}
+          <div className="absolute inset-0 bg-[#152543]/70"></div>
+        </div>
+        
+        {/* Decorative elements */}
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10"></div>
         <div className="absolute top-20 right-20 w-64 h-64 bg-[#C9A227]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-20 w-64 h-64 bg-[#152543]/20 rounded-full blur-3xl"></div>
         
-        <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
