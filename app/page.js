@@ -150,7 +150,6 @@ export default function Home() {
                 className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full mb-8 border border-white/20"
               >
                 <Shield className="w-5 h-5 text-[#C9A227]" />
-                <span className="text-white/90 font-medium">Expert Construction Adjudication</span>
               </motion.div>
               
               <motion.h1
