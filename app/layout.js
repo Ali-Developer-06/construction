@@ -24,10 +24,16 @@ export const metadata = {
     title: 'Construction Adjudicators',
     description: 'Professional construction dispute resolution services',
   },
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
   themeColor: '#152543',
 };
 
+// src/app/layout.js - Spacer hata dein
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
@@ -37,13 +43,13 @@ export default function RootLayout({ children }) {
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="relative overflow-x-hidden bg-white text-gray-900 font-sans antialiased">
-        {/* Main Content First */}
+        {/* Navigation */}
+        <Navbar />
+        
+        {/* Main Content */}
         <main className="min-h-screen">
           {children}
         </main>
-        
-        {/* Navigation - After Content */}
-        <Navbar />
         
         {/* Footer */}
         <Footer />

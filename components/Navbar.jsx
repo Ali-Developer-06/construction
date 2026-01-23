@@ -319,11 +319,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </header>
-
-      {/* Spacer */}
-      <div className={`h-32 transition-all duration-300 ${
-        isScrolled ? 'h-24' : 'h-36'
-      }`} />
     </>
   );
 }

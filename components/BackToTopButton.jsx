@@ -1,4 +1,3 @@
-// src/app/components/BackToTopButton.jsx
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -26,7 +25,7 @@ export default function BackToTopButton() {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-10 right-6 z-40 bg-[#152543] text-white p-3 rounded-full shadow-2xl hover:bg-[#0F1A2F] transition-all duration-300 hover:scale-110 ${
+      className={`fixed bottom-10 right-9 z-40 bg-[#152543] text-white p-3 rounded-full shadow-2xl hover:bg-[#0F1A2F] transition-all duration-300 hover:scale-110 ${
         isVisible ? 'opacity-100 visible' : 'opacity-0 invisible'
       }`}
       aria-label="Back to top"

@@ -297,69 +297,68 @@ export default function Home() {
       </section>
 
       {/* Reference Website Cards Section */}
-      <section className="py-20 bg-gradient-to-b from-gray-50/50 to-white/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-gray-50/50 to-white/50">
+        <div className="container mx-auto px-3 sm:px-4 lg:px-6 xl:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="text-center mb-10 sm:mb-12 lg:mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-[#152543] mb-4">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#152543] mb-3 sm:mb-4">
               Resources & Guides
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+            <p className="text-gray-600 text-sm sm:text-base max-w-lg sm:max-w-2xl mx-auto px-2">
               Essential resources for understanding construction adjudication
             </p>
           </motion.div>
           
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {/* Card 1: The Big Question: What is Adjudication? - VIDEO */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              whileHover={{ y: -10 }}
-              className="group"
+              whileHover={{ y: -5 }}
+              className="group w-full"
             >
-              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
-                <div className="p-8">
+              <div className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-xl sm:hover:shadow-2xl transition-all duration-300">
+                <div className="p-4 sm:p-6 lg:p-8">
                   {/* Icon */}
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center mb-6 group-hover:from-blue-500/20 group-hover:to-blue-600/20 transition-all">
-                    <Play className="w-8 h-8 text-blue-600" />
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg sm:rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/10 flex items-center justify-center mb-4 sm:mb-6 group-hover:from-blue-500/20 group-hover:to-blue-600/20 transition-all">
+                    <Play className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-blue-600" />
                   </div>
                   
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-[#152543] mb-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#152543] mb-3 sm:mb-4">
                     The Big Question: What is Adjudication?
                   </h3>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-gray-600 text-sm sm:text-base mb-4 sm:mb-6">
                     Watch our comprehensive video explaining the adjudication process in construction disputes and how it can benefit your projects.
                   </p>
                   
                   {/* Video Thumbnail with Image */}
                   <div 
-                    className="mb-6 rounded-xl overflow-hidden bg-gray-900 aspect-video flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-300 cursor-pointer relative"
+                    className="mb-4 sm:mb-6 rounded-lg sm:rounded-xl overflow-hidden bg-gray-900 aspect-video flex items-center justify-center group-hover:scale-[1.01] sm:group-hover:scale-[1.02] transition-transform duration-300 cursor-pointer relative"
                     onClick={() => setVideoModalOpen(true)}
                   >
-                    {/* Image - You can add your image here */}
                     <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 to-blue-800/60"></div>
-                    <div className="relative z-10 text-center">
-                      <div className="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform mx-auto mb-4">
-                        <Play className="w-10 h-10 text-blue-600" />
+                    <div className="relative z-10 text-center px-2">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full bg-white/90 flex items-center justify-center shadow-md sm:shadow-lg group-hover:scale-105 sm:group-hover:scale-110 transition-transform mx-auto mb-2 sm:mb-3 lg:mb-4">
+                        <Play className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-blue-600" />
                       </div>
-                      <p className="text-white font-medium">Click to play video</p>
+                      <p className="text-white font-medium text-xs sm:text-sm">Click to play video</p>
                     </div>
                   </div>
                   
                   <button 
                     onClick={() => setVideoModalOpen(true)}
-                    className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link"
+                    className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors group/link text-sm sm:text-base"
                   >
                     <span>Watch Video</span>
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-2 transition-transform" />
+                    <ArrowRight className="ml-1 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/link:translate-x-1 sm:group-hover/link:translate-x-2 transition-transform" />
                   </button>
                 </div>
               </div>
@@ -371,33 +370,33 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ y: -10 }}
-              className="group"
+              whileHover={{ y: -5 }}
+              className="group w-full"
             >
-              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
-                <div className="p-8">
+              <div className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-xl sm:hover:shadow-2xl transition-all duration-300">
+                <div className="p-4 sm:p-6 lg:p-8">
                   {/* Icon */}
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center mb-6 group-hover:from-green-500/20 group-hover:to-green-600/20 transition-all">
-                    <File className="w-8 h-8 text-green-600" />
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg sm:rounded-xl bg-gradient-to-br from-green-500/10 to-green-600/10 flex items-center justify-center mb-4 sm:mb-6 group-hover:from-green-500/20 group-hover:to-green-600/20 transition-all">
+                    <File className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-green-600" />
                   </div>
                   
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-[#152543] mb-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#152543] mb-3 sm:mb-4">
                     Users' Guide to Adjudication
                   </h3>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-gray-600 text-sm sm:text-base mb-4 sm:mb-6">
                     Read our comprehensive guide covering everything you need to know about the adjudication process, from initiation to award.
                   </p>
                   
                   {/* PDF Preview */}
-                  <div className="mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-green-500/10 to-green-600/10 p-6">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
-                        <File className="w-6 h-6 text-green-600" />
+                  <div className="mb-4 sm:mb-6 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-br from-green-500/10 to-green-600/10 p-4 sm:p-6">
+                    <div className="flex items-center space-x-3 sm:space-x-4">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <File className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-green-600" />
                       </div>
                       <div>
-                        <div className="font-semibold text-gray-800">Adjudication Guide</div>
-                        <div className="text-sm text-gray-500">39 Pages</div>
+                        <div className="font-semibold text-gray-800 text-sm sm:text-base">Adjudication Guide</div>
+                        <div className="text-xs sm:text-sm text-gray-500">39 Pages</div>
                       </div>
                     </div>
                   </div>
@@ -407,10 +406,10 @@ export default function Home() {
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors group/link"
+                    className="inline-flex items-center text-green-600 font-semibold hover:text-green-700 transition-colors group/link text-sm sm:text-base"
                   >
                     <span>Read Guide</span>
-                    <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-2 transition-transform" />
+                    <ArrowRight className="ml-1 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/link:translate-x-1 sm:group-hover/link:translate-x-2 transition-transform" />
                   </a>
                 </div>
               </div>
@@ -422,32 +421,32 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              whileHover={{ y: -10 }}
-              className="group"
+              whileHover={{ y: -5 }}
+              className="group w-full sm:col-span-2 lg:col-span-1"
             >
-              <div className="bg-white rounded-2xl shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-2xl transition-all duration-300">
-                <div className="p-8">
+              <div className="bg-white rounded-xl sm:rounded-2xl shadow-md sm:shadow-lg overflow-hidden h-full border border-gray-200 hover:shadow-xl sm:hover:shadow-2xl transition-all duration-300">
+                <div className="p-4 sm:p-6 lg:p-8">
                   {/* Icon */}
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#C9A227]/10 to-[#d4b240]/10 flex items-center justify-center mb-6 group-hover:from-[#C9A227]/20 group-hover:to-[#d4b240]/20 transition-all">
-                    <Book className="w-8 h-8 text-[#C9A227]" />
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#C9A227]/10 to-[#d4b240]/10 flex items-center justify-center mb-4 sm:mb-6 group-hover:from-[#C9A227]/20 group-hover:to-[#d4b240]/20 transition-all">
+                    <Book className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-[#C9A227]" />
                   </div>
                   
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-[#152543] mb-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#152543] mb-3 sm:mb-4">
                     The Construction Contractual Handbook
                   </h3>
-                  <p className="text-gray-600 mb-6">
+                  <p className="text-gray-600 text-sm sm:text-base mb-4 sm:mb-6">
                     Purchase the definitive guide to construction contracts, clauses, and legal frameworks essential for every construction professional.
                   </p>
                   
                   {/* Book Preview */}
-                  <div className="mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-[#152543]/10 to-[#1a2f5a]/10 p-6 flex items-center space-x-4 group-hover:bg-[#152543]/20 transition-all">
-                    <div className="w-16 h-20 bg-gradient-to-br from-[#152543] to-[#1a2f5a] rounded shadow-lg flex items-center justify-center">
-                      <Book className="w-8 h-8 text-white" />
+                  <div className="mb-4 sm:mb-6 rounded-lg sm:rounded-xl overflow-hidden bg-gradient-to-br from-[#152543]/10 to-[#1a2f5a]/10 p-4 sm:p-6 flex items-center space-x-3 sm:space-x-4 group-hover:bg-[#152543]/20 transition-all">
+                    <div className="w-12 h-16 sm:w-14 sm:h-18 lg:w-16 lg:h-20 bg-gradient-to-br from-[#152543] to-[#1a2f5a] rounded shadow-md sm:shadow-lg flex items-center justify-center flex-shrink-0">
+                      <Book className="w-5 h-5 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-white" />
                     </div>
-                    <div>
-                      <div className="font-bold text-gray-800">Construction Handbook</div>
-                      <div className="text-lg font-bold text-[#152543]">£89.99</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-bold text-gray-800 text-sm sm:text-base truncate">Construction Handbook</div>
+                      <div className="text-base sm:text-lg font-bold text-[#152543]">£89.99</div>
                     </div>
                   </div>
                   
@@ -455,10 +454,10 @@ export default function Home() {
                     href="https://www.cip-books.com/product/construction-contractual-handbook-5th-edition/" 
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-[#C9A227] font-semibold hover:text-[#b08e20] transition-colors group/link"
+                    className="inline-flex items-center text-[#C9A227] font-semibold hover:text-[#b08e20] transition-colors group/link text-sm sm:text-base"
                   >
                     <span>Buy Now</span>
-                    <ExternalLink className="ml-2 w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                    <ExternalLink className="ml-1 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4 group-hover/link:translate-x-0.5 sm:group-hover/link:translate-x-1 transition-transform" />
                   </a>
                 </div>
               </div>

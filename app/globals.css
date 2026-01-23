@@ -8,7 +8,6 @@
     --dark: #0F1A2F;
     --light: #F8F9FA;
   }
-  
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, sans-serif;
