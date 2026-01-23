@@ -55,7 +55,7 @@ export default function Navbar() {
     <>
       {/* COMPLETE HEADER - BOTH PORTIONS TOGETHER */}
       <header 
-        className={`fixed w-[90%] left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 rounded-lg ${
+        className={`fixed w-[85%] left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 rounded-lg ${
           isScrolled 
             ? 'bg-white shadow-lg' 
             : 'bg-white/10 backdrop-blur-sm'
