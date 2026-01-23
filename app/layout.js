@@ -33,23 +33,22 @@ export const viewport = {
   themeColor: '#152543',
 };
 
-// src/app/layout.js - Spacer hata dein
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth overflow-x-hidden">
       <head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="relative overflow-x-hidden bg-white text-gray-900 font-sans antialiased">
-        {/* Navigation */}
-        <Navbar />
-        
-        {/* Main Content */}
-        <main className="min-h-screen">
+        {/* Main Content - FIXED */}
+        <main className="min-h-screen w-full overflow-x-hidden content-wrapper">
           {children}
         </main>
+        
+        {/* Navigation - After Content */}
+        <Navbar />
         
         {/* Footer */}
         <Footer />
